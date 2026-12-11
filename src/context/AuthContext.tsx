@@ -16,7 +16,9 @@ interface AuthContextValue {
   setSelectedClinicSlug: (slug: string) => void;
   refreshClinics: () => Promise<void>;
   login: (username: string, password: string) => Promise<boolean>;
+  adminSignup: (payload: { name: string; username: string; email?: string; password: string }) => Promise<boolean>;
   demoAdminLogin: () => Promise<boolean>;
+  clearError: () => void;
   logout: () => void;
 }
 
@@ -96,6 +98,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, [refreshClinics]);
 
+  const adminSignup = useCallback(async (payload: { name: string; username: string; email?: string; password: string }) => {
+    setLoading(true);
+    setError(null);
+    try {
+      const data = await clinicOpsApi.adminSignup(payload);
+      persistSession(data.token, data.user);
+      await refreshClinics();
+      return true;
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Registration failed');
+      return false;
+    } finally {
+      setLoading(false);
+    }
+  }, [refreshClinics]);
+
+  const clearError = useCallback(() => setError(null), []);
+
   const logout = useCallback(() => {
     setToken(null);
     setUser(null);
@@ -118,9 +138,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setSelectedClinicSlug,
     refreshClinics,
     login,
+    adminSignup,
     demoAdminLogin,
+    clearError,
     logout,
-  }), [user, token, loading, error, clinics, selectedClinicSlug, refreshClinics, login, demoAdminLogin, logout]);
+  }), [user, token, loading, error, clinics, selectedClinicSlug, refreshClinics, login, adminSignup, demoAdminLogin, clearError, logout]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

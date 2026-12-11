@@ -9,13 +9,23 @@ import { AdminAnalytics } from '@/types/clinicOps';
 import { KpiCard } from '@/components/UiPrimitives';
 import { AnalyticsCharts } from '@/components/AnalyticsCharts';
 
+interface PublicStats {
+  doctors_count: number;
+  specialties_count: number;
+  cities_count: number;
+  appointments_count: number;
+  reviews_count: number;
+  average_rating: number;
+}
+
 export default function DashboardPage() {
   const {
-    user, selectedClinicSlug, demoAdminLogin, loading: authLoading,
+    user, clinics, selectedClinicSlug, demoAdminLogin, loading: authLoading, error: authError,
   } = useAuth();
   const { t } = useI18n();
 
   const [analytics, setAnalytics] = useState<AdminAnalytics | null>(null);
+  const [publicStats, setPublicStats] = useState<PublicStats | null>(null);
   const [syncing, setSyncing] = useState(false);
   const [lastSync, setLastSync] = useState<string>('');
   const [error, setError] = useState<string | null>(null);
@@ -39,30 +49,113 @@ export default function DashboardPage() {
     loadAnalytics();
   }, [loadAnalytics]);
 
+  // Fetch public live network stats when signed out (no auth required)
+  useEffect(() => {
+    if (user?.role === 'admin') return;
+    clinicOpsApi
+      .getPublicStats(selectedClinicSlug || null)
+      .then((data) => setPublicStats(data))
+      .catch(() => null);
+  }, [user, selectedClinicSlug]);
+
   if (!user || user.role !== 'admin') {
+    const capabilities = [
+      { title: t.dashboard.capQueueTitle, desc: t.dashboard.capQueueDesc, accent: 'bg-emerald-500' },
+      { title: t.dashboard.capAnalyticsTitle, desc: t.dashboard.capAnalyticsDesc, accent: 'bg-ops' },
+      { title: t.dashboard.capDoctorsTitle, desc: t.dashboard.capDoctorsDesc, accent: 'bg-amber-500' },
+      { title: t.dashboard.capInteropTitle, desc: t.dashboard.capInteropDesc, accent: 'bg-sky-500' },
+    ];
+
     return (
-      <div className="max-w-2xl mx-auto py-16 text-center space-y-6">
-        <div className="rounded-3xl bg-white dark:bg-obsidian-surface border border-hairline dark:border-obsidian-border p-10 shadow-sm space-y-5">
-          <img src="/favicon.svg" alt="ClinicOps" className="w-14 h-14 mx-auto rounded-2xl shadow-sm" />
-          <h1 className="text-3xl font-extrabold text-ink dark:text-white">{t.dashboard.title}</h1>
-          <p className="text-sm text-slate-600 dark:text-slate-300">{t.dashboard.signInPrompt}</p>
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <button
-              type="button"
-              disabled={authLoading}
-              onClick={demoAdminLogin}
-              className="px-6 py-3 rounded-2xl bg-ops hover:bg-ops-bright text-white font-bold text-sm shadow-sm transition-colors"
-            >
-              {t.auth.demoButton}
-            </button>
-            <Link
-              href="/login"
-              className="px-6 py-3 rounded-2xl border border-hairline dark:border-obsidian-border hover:border-ops font-bold text-sm"
-            >
-              {t.nav.login}
-            </Link>
+      <div className="space-y-8">
+        {/* Executive Hero Banner */}
+        <section className="rounded-3xl bg-white dark:bg-obsidian-surface border border-hairline dark:border-obsidian-border p-7 sm:p-10 shadow-sm">
+          <div className="max-w-3xl space-y-5">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-ops-tint dark:bg-ops/20 text-ops dark:text-ops-luminous">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              {t.dashboard.heroBadge}
+            </span>
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink dark:text-white leading-tight">
+              {t.dashboard.heroTitle}
+            </h1>
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              {t.dashboard.heroSubtitle}
+            </p>
+
+            {authError && (
+              <div role="alert" className="p-3.5 rounded-xl bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800/40 text-xs font-semibold text-red-700 dark:text-red-300">
+                {authError}
+              </div>
+            )}
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                type="button"
+                disabled={authLoading}
+                onClick={demoAdminLogin}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-ops hover:bg-ops-bright disabled:opacity-60 text-white font-bold text-sm shadow-sm transition-colors"
+              >
+                {authLoading && <span className="w-4 h-4 rounded-full border-2 border-white/40 border-t-white animate-spin" />}
+                {authLoading ? t.auth.connecting : t.auth.demoButton}
+              </button>
+              <Link
+                href="/login"
+                className="px-5 py-3 rounded-2xl border border-hairline dark:border-obsidian-border hover:border-ops font-bold text-sm transition-colors"
+              >
+                {t.nav.login}
+              </Link>
+              <Link
+                href="/login?mode=signup"
+                className="px-5 py-3 rounded-2xl bg-ops-tint dark:bg-ops/20 text-ops dark:text-ops-luminous hover:bg-ops/15 font-bold text-sm transition-colors"
+              >
+                {t.auth.signUpTab}
+              </Link>
+            </div>
           </div>
-        </div>
+        </section>
+
+        {/* Live Public Network Snapshot Strip */}
+        <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <KpiCard
+            label={t.dashboard.networkClinics}
+            value={clinics.length || '—'}
+            accent="indigo"
+          />
+          <KpiCard
+            label={t.dashboard.activeDoctors}
+            value={publicStats?.doctors_count ?? '—'}
+            accent="emerald"
+          />
+          <KpiCard
+            label={t.dashboard.networkSpecialties}
+            value={publicStats?.specialties_count ?? '—'}
+            accent="indigo"
+          />
+          <KpiCard
+            label={t.dashboard.avgRating}
+            value={publicStats ? `${publicStats.average_rating.toFixed(1)} ★` : '—'}
+            accent="amber"
+          />
+        </section>
+
+        {/* 4-Card Capabilities Preview Grid */}
+        <section className="space-y-4">
+          <h2 className="text-lg font-extrabold text-ink dark:text-white">{t.dashboard.capabilitiesTitle}</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {capabilities.map((cap) => (
+              <article
+                key={cap.title}
+                className="rounded-2xl bg-white dark:bg-obsidian-surface border border-hairline dark:border-obsidian-border p-6 shadow-sm space-y-2.5"
+              >
+                <div className="flex items-center gap-2.5">
+                  <span className={`w-2.5 h-2.5 rounded-full ${cap.accent}`} />
+                  <h3 className="font-extrabold text-base text-ink dark:text-white">{cap.title}</h3>
+                </div>
+                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{cap.desc}</p>
+              </article>
+            ))}
+          </div>
+        </section>
       </div>
     );
   }

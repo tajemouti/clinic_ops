@@ -8,7 +8,7 @@ import { useAuth } from '@/context/AuthContext';
 import { Locale } from '@/i18n/translations';
 import { localizeClinicName, localizeUserName } from '@/types/clinicOps';
 import { MobileDrawer, NavItem } from '@/components/MobileDrawer';
-import { WakeUpBanner } from '@/components/UiPrimitives';
+import { WakeUpBanner, ToastBanner } from '@/components/UiPrimitives';
 import { Footer } from '@/components/Footer';
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -17,7 +17,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     locale, setLocale, t, theme, toggleTheme,
   } = useI18n();
   const {
-    user, loading, clinics, selectedClinicSlug, setSelectedClinicSlug, demoAdminLogin, logout,
+    user, loading, error, clearError, clinics, selectedClinicSlug, setSelectedClinicSlug, demoAdminLogin, logout,
   } = useAuth();
   const [drawerOpen, setDrawerOpen] = useState(false);
 
@@ -167,9 +167,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   type="button"
                   disabled={loading}
                   onClick={demoAdminLogin}
-                  className="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-ops hover:bg-ops-bright text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-ops hover:bg-ops-bright disabled:opacity-60 text-white transition-colors"
                 >
-                  {t.nav.demoAdmin}
+                  {loading && <span className="w-3 h-3 rounded-full border-2 border-white/40 border-t-white animate-spin" />}
+                  {loading ? t.auth.connecting : t.nav.demoAdmin}
                 </button>
                 <Link
                   href="/login"
@@ -202,6 +203,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </main>
 
       <Footer />
+      <ToastBanner message={error} onClose={clearError} />
     </div>
   );
 }

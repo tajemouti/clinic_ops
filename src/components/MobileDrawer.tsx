@@ -168,13 +168,13 @@ export function MobileDrawer({
               <button
                 type="button"
                 disabled={loading}
-                onClick={() => {
-                  demoAdminLogin();
-                  onClose();
+                onClick={async () => {
+                  const ok = await demoAdminLogin();
+                  if (ok) onClose();
                 }}
-                className="py-2.5 rounded-xl bg-ops hover:bg-ops-bright text-white text-sm font-bold transition-colors"
+                className="py-2.5 rounded-xl bg-ops hover:bg-ops-bright disabled:opacity-60 text-white text-sm font-bold transition-colors"
               >
-                {t.nav.demoAdmin}
+                {loading ? t.auth.connecting : t.nav.demoAdmin}
               </button>
               <Link
                 href="/login"

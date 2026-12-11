@@ -8,7 +8,11 @@ import {
   Reservation,
 } from '@/types/clinicOps';
 
-export const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000').replace(/\/$/, '');
+const DEFAULT_API_URL = process.env.NODE_ENV === 'production'
+  ? 'https://health-clinic-j0vu.onrender.com'
+  : 'http://localhost:3000';
+
+export const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL?.trim() || DEFAULT_API_URL).replace(/\/+$/, '');
 
 type SlowListener = (isSlow: boolean) => void;
 let slowListeners: SlowListener[] = [];
@@ -68,10 +72,15 @@ export async function apiRequest<T>(path: string, options: ApiRequestOptions = {
   }, 3000);
 
   try {
-    const response = await fetch(`${API_BASE_URL}${path}`, {
-      ...fetchOptions,
-      headers,
-    });
+    let response: Response;
+    try {
+      response = await fetch(`${API_BASE_URL}${path}`, {
+        ...fetchOptions,
+        headers,
+      });
+    } catch {
+      throw new Error(`Unable to reach API server (${API_BASE_URL}). Please retry in a few seconds.`);
+    }
 
     const contentType = response.headers.get('content-type') || '';
     const data = contentType.includes('application/json')
@@ -109,6 +118,26 @@ export const clinicOpsApi = {
       method: 'POST',
       token: null,
     }),
+
+  adminSignup: (payload: { name: string; username: string; email?: string; password: string }) =>
+    apiRequest<AuthResponse>('/api/v1/admin_signup', {
+      method: 'POST',
+      body: JSON.stringify({
+        ...payload,
+        password_confirmation: payload.password,
+      }),
+      token: null,
+    }),
+
+  getPublicStats: (clinicSlug?: string | null) =>
+    apiRequest<{
+      doctors_count: number;
+      specialties_count: number;
+      cities_count: number;
+      appointments_count: number;
+      reviews_count: number;
+      average_rating: number;
+    }>('/api/v1/stats', { clinicSlug, token: null }),
 
   getClinics: () => apiRequest<Clinic[]>('/api/v1/clinics'),
 

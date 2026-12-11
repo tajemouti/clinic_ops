@@ -34,6 +34,20 @@ export interface Translations {
     revenueLabel: string;
     noData: string;
     signInPrompt: string;
+    heroBadge: string;
+    heroTitle: string;
+    heroSubtitle: string;
+    networkClinics: string;
+    networkSpecialties: string;
+    capabilitiesTitle: string;
+    capQueueTitle: string;
+    capQueueDesc: string;
+    capAnalyticsTitle: string;
+    capAnalyticsDesc: string;
+    capDoctorsTitle: string;
+    capDoctorsDesc: string;
+    capInteropTitle: string;
+    capInteropDesc: string;
   };
   queue: {
     title: string;
@@ -128,9 +142,15 @@ export interface Translations {
   auth: {
     title: string;
     subtitle: string;
+    signInTab: string;
+    signUpTab: string;
+    fullName: string;
+    email: string;
     username: string;
     password: string;
     signIn: string;
+    createAccount: string;
+    connecting: string;
     demoButton: string;
     demoHint: string;
     orDivider: string;
@@ -183,6 +203,20 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       revenueLabel: 'Revenue ($)',
       noData: 'No analytics records available yet.',
       signInPrompt: 'Sign in as a Clinic Manager to unlock live multi-clinic analytics and reception desk controls.',
+      heroBadge: 'Multi-Clinic Command Center • Live Sync with Health Clinic',
+      heroTitle: 'Orchestrate Every Clinic, Specialist, and Reception Queue in Real Time',
+      heroSubtitle: 'ClinicOps unifies multi-clinic revenue analytics, live patient appointment queues, doctor lifecycle management, and external clinic API interoperability on one shared PostgreSQL backend.',
+      networkClinics: 'Connected Clinics',
+      networkSpecialties: 'Medical Specialties',
+      capabilitiesTitle: 'Platform Operations Capabilities',
+      capQueueTitle: 'Live Reception Queue',
+      capQueueDesc: 'Filter appointments across clinics, trigger 1-click Confirm / Complete / Cancel actions, reschedule live slots, and export .ics invites.',
+      capAnalyticsTitle: 'Multi-Clinic Revenue Analytics',
+      capAnalyticsDesc: 'Track estimated revenue, specialty demand, status distribution, and cross-clinic performance with interactive Recharts dashboards.',
+      capDoctorsTitle: 'Doctor Roster & Lifecycle',
+      capDoctorsDesc: 'Onboard new specialists, assign clinic tenants, upload compressed portraits, and archive or restore profiles seamlessly.',
+      capInteropTitle: 'External Clinic Interop Hub',
+      capInteropDesc: 'Register partner clinic apps, generate X-Clinic-Slug & API tokens, and sync directly with Health Clinic in real time.',
     },
     queue: {
       title: 'Reception Desk & Live Queue',
@@ -276,13 +310,19 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     },
     auth: {
       title: 'Clinic Operations Portal',
-      subtitle: 'Sign in with your clinic manager credentials or enter instantly with the demo admin account.',
+      subtitle: 'Sign in with your clinic manager credentials, create a new manager account, or enter instantly with the demo admin account.',
+      signInTab: 'Sign In',
+      signUpTab: 'Create Manager Account',
+      fullName: 'Full Name',
+      email: 'Work Email (optional)',
       username: 'Username',
-      password: 'Password',
+      password: 'Password (min 6 characters)',
       signIn: 'Sign In to Ops Desk',
+      createAccount: 'Create Manager Account',
+      connecting: 'Connecting...',
       demoButton: 'Enter as Demo Clinic Manager',
       demoHint: '1-click JWT authentication as clinic_admin with full network access.',
-      orDivider: 'or sign in with credentials',
+      orDivider: 'or explore instantly',
     },
     wakeUp: {
       title: 'Waking up the shared Rails API server...',
@@ -330,6 +370,20 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       revenueLabel: 'Revenu ($)',
       noData: 'Aucune donnée analytique disponible.',
       signInPrompt: 'Connectez-vous en tant que responsable clinique pour accéder aux analyses et au bureau d\'accueil.',
+      heroBadge: 'Centre de Commande Multi-Cliniques • Synchro Directe Health Clinic',
+      heroTitle: 'Pilotez Vos Cliniques, Spécialistes et Files d\'Accueil en Temps Réel',
+      heroSubtitle: 'ClinicOps réunit l\'analytique multi-cliniques, le bureau d\'accueil en direct, la gestion du cycle de vie des médecins et l\'interopérabilité API sur une base PostgreSQL partagée.',
+      networkClinics: 'Cliniques Connectées',
+      networkSpecialties: 'Spécialités Médicales',
+      capabilitiesTitle: 'Capacités Opérationnelles de la Plateforme',
+      capQueueTitle: 'File d\'Accueil en Direct',
+      capQueueDesc: 'Filtrez les rendez-vous, confirmez, terminez ou annulez en 1 clic, reprogrammez les créneaux et exportez au format .ics.',
+      capAnalyticsTitle: 'Analytique & Revenus Multi-Cliniques',
+      capAnalyticsDesc: 'Suivez les revenus estimés, la demande par spécialité et la performance comparée de chaque clinique avec Recharts.',
+      capDoctorsTitle: 'Cycle de Vie des Médecins',
+      capDoctorsDesc: 'Ajoutez de nouveaux spécialistes, assignez leur clinique, importez des photos compressées et archivez ou restaurez les profils.',
+      capInteropTitle: 'Hub d\'Interopérabilité API',
+      capInteropDesc: 'Enregistrez des cliniques partenaires, générez des jetons X-Clinic-Slug et synchronisez avec Health Clinic en temps réel.',
     },
     queue: {
       title: 'Bureau d\'Accueil & File Active',
@@ -423,13 +477,19 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     },
     auth: {
       title: 'Portail des Opérations Cliniques',
-      subtitle: 'Connectez-vous avec vos identifiants ou accédez en 1 clic avec le compte responsable démo.',
+      subtitle: 'Connectez-vous, créez un compte responsable clinique ou entrez en 1 clic avec le compte démo.',
+      signInTab: 'Connexion',
+      signUpTab: 'Créer un Compte',
+      fullName: 'Nom Complet',
+      email: 'Email Professionnel (optionnel)',
       username: 'Nom d\'utilisateur',
-      password: 'Mot de passe',
+      password: 'Mot de passe (min 6 caractères)',
       signIn: 'Se Connecter',
+      createAccount: 'Créer le Compte Responsable',
+      connecting: 'Connexion...',
       demoButton: 'Entrer en Responsable Démo',
       demoHint: 'Authentification JWT instantanée en tant que clinic_admin.',
-      orDivider: 'ou se connecter avec vos identifiants',
+      orDivider: 'ou explorer instantanément',
     },
     wakeUp: {
       title: 'Démarrage du serveur API Rails partagé...',
@@ -477,6 +537,20 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       revenueLabel: 'الإيرادات ($)',
       noData: 'لا توجد بيانات تحليلية حالياً.',
       signInPrompt: 'سجل الدخول كمدير عيادة للوصول إلى التحليلات المباشرة ومكتب الاستقبال.',
+      heroBadge: 'مركز عمليات متعدد العيادات • مزامنة مباشرة مع Health Clinic',
+      heroTitle: 'أدر العيادات والأطباء وطوابير الاستقبال في وقت واحد وبمزامنة فورية',
+      heroSubtitle: 'يجمع ClinicOps بين تحليلات الإيرادات متعددة العيادات، ومكتب الاستقبال المباشر، وإدارة الأطباء، ومركز ربط العيادات الخارجية عبر واجهة Rails API مشتركة.',
+      networkClinics: 'العيادات المتصلة',
+      networkSpecialties: 'التخصصات الطبية',
+      capabilitiesTitle: 'قدرات منصة العمليات السريرية',
+      capQueueTitle: 'مكتب الاستقبال المباشر',
+      capQueueDesc: 'تصفية المواعيد عبر جميع العيادات، تأكيد أو إتمام أو إلغاء بنقرة واحدة، إعادة جدولة الأوقات، وتصدير ملفات .ics.',
+      capAnalyticsTitle: 'تحليلات الإيرادات والأداء',
+      capAnalyticsDesc: 'متابعة الإيرادات التقديرية والطلب حسب التخصص ومقارنة أداء العيادات برسوم بيانية تفاعلية.',
+      capDoctorsTitle: 'إدارة الأطباء ودورة العمل',
+      capDoctorsDesc: 'إضافة أطباء جدد وربطهم بالعيادات ورفع صورهم المضغوطة مع الأرشفة والاستعادة الفورية.',
+      capInteropTitle: 'مركز تكامل العيادات الخارجية',
+      capInteropDesc: 'تسجيل عيادات شريكة جديدة وتوليد مفاتيح X-Clinic-Slug و API للمزامنة الفورية مع Health Clinic.',
     },
     queue: {
       title: 'مكتب الاستقبال وطابور المواعيد',
@@ -570,13 +644,19 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     },
     auth: {
       title: 'بوابة إدارة عمليات العيادات',
-      subtitle: 'سجل الدخول بحسابك الإداري أو استكشف المنصة فوراً عبر حساب المدير التجريبي.',
+      subtitle: 'سجل الدخول بحسابك الإداري، أو أنشئ حساب مدير عيادة جديد، أو ادخل فوراً بالحساب التجريبي.',
+      signInTab: 'تسجيل الدخول',
+      signUpTab: 'إنشاء حساب مدير',
+      fullName: 'الاسم الكامل',
+      email: 'البريد الإلكتروني (اختياري)',
       username: 'اسم المستخدم',
-      password: 'كلمة المرور',
+      password: 'كلمة المرور (6 أحرف على الأقل)',
       signIn: 'تسجيل الدخول',
+      createAccount: 'إنشاء حساب مدير عيادة',
+      connecting: 'جارٍ الاتصال...',
       demoButton: 'الدخول كمدير عيادة تجريبي',
       demoHint: 'دخول فوري بصلاحيات clinic_admin لإدارة جميع العيادات.',
-      orDivider: 'أو سجل الدخول ببياناتك',
+      orDivider: 'أو استكشف المنصة فوراً',
     },
     wakeUp: {
       title: 'جارٍ تشغيل خادم API المشترك...',
