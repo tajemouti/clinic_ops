@@ -7,6 +7,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useI18n } from '@/context/I18nContext';
 import { AdminAnalytics } from '@/types/clinicOps';
 import { KpiCard } from '@/components/UiPrimitives';
+import { AnalyticsCharts } from '@/components/AnalyticsCharts';
 
 export default function DashboardPage() {
   const {
@@ -126,6 +127,8 @@ export default function DashboardPage() {
           accent="amber"
         />
       </section>
+
+      <AnalyticsCharts analytics={analytics} />
     </div>
   );
 }
