@@ -178,6 +178,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 >
                   {t.nav.login}
                 </Link>
+                <Link
+                  href="/login?mode=signup"
+                  className="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-ops-tint dark:bg-ops/20 text-ops dark:text-ops-luminous hover:bg-ops/15 transition-colors"
+                >
+                  {t.nav.signup}
+                </Link>
               </div>
             )}
 

@@ -3,7 +3,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { clinicOpsApi } from '@/lib/api';
 import { useI18n } from '@/context/I18nContext';
-import { Clinic, Doctor, localizeClinicName } from '@/types/clinicOps';
+import {
+  Clinic, DEFAULT_DOCTOR_PORTRAIT, Doctor, localizeClinicName,
+} from '@/types/clinicOps';
 
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const MAX_RAW_BYTES = 5 * 1024 * 1024;
@@ -238,10 +240,10 @@ export function DoctorFormModal({
 
           <div className="flex items-center gap-3">
             <img
-              src={photo || '/favicon.svg'}
+              src={photo || DEFAULT_DOCTOR_PORTRAIT}
               alt={name || t.doctors.photoTitle}
               onError={(e) => {
-                e.currentTarget.src = '/favicon.svg';
+                e.currentTarget.src = DEFAULT_DOCTOR_PORTRAIT;
               }}
               className="w-14 h-14 aspect-square rounded-xl object-cover object-top border border-hairline dark:border-obsidian-border shrink-0"
             />

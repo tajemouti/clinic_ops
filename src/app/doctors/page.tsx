@@ -5,6 +5,7 @@ import { clinicOpsApi } from '@/lib/api';
 import { useAuth } from '@/context/AuthContext';
 import { useI18n } from '@/context/I18nContext';
 import {
+  DEFAULT_DOCTOR_PORTRAIT,
   Doctor,
   localizeClinicName,
   localizeDoctorField,
@@ -139,7 +140,7 @@ export default function DoctorsPage() {
                   src={resolveDoctorPhoto(doc)}
                   alt={localizeDoctorField(doc, 'name', locale)}
                   onError={(e) => {
-                    e.currentTarget.src = '/favicon.svg';
+                    e.currentTarget.src = DEFAULT_DOCTOR_PORTRAIT;
                   }}
                   className="w-16 h-16 aspect-square rounded-2xl object-cover object-top border border-hairline dark:border-obsidian-border shrink-0"
                 />

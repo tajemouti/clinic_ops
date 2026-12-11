@@ -15,6 +15,10 @@ function AuthPortalContent() {
 
   const initialTab = searchParams.get('mode') === 'signup' ? 'signup' : 'signin';
   const [tab, setTab] = useState<'signin' | 'signup'>(initialTab);
+
+  useEffect(() => {
+    setTab(searchParams.get('mode') === 'signup' ? 'signup' : 'signin');
+  }, [searchParams]);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [username, setUsername] = useState('');
@@ -138,6 +142,16 @@ function AuthPortalContent() {
             {loading && <span className="w-4 h-4 rounded-full border-2 border-white/40 border-t-white animate-spin" />}
             {loading ? t.auth.connecting : (tab === 'signup' ? t.auth.createAccount : t.auth.signIn)}
           </button>
+
+          <div className="text-center pt-1">
+            <button
+              type="button"
+              onClick={() => switchTab(tab === 'signup' ? 'signin' : 'signup')}
+              className="text-xs font-semibold text-ops dark:text-ops-luminous hover:underline"
+            >
+              {tab === 'signup' ? t.auth.hasAccountPrompt : t.auth.noAccountPrompt}
+            </button>
+          </div>
         </form>
 
         <div className="relative flex items-center justify-center">

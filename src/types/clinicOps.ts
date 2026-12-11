@@ -178,10 +178,19 @@ export function localizeUserName(user: UserProfile | null | undefined, locale: L
   return user.translations?.[locale] || user.name || user.username;
 }
 
+export const DEFAULT_DOCTOR_PORTRAIT = '/images/doctors/default-doctor.jpg';
+
 export function resolveDoctorPhoto(doctor: Doctor | null | undefined): string {
-  if (!doctor) return '/favicon.svg';
-  if (doctor.photo && /^(https?:\/\/|data:image\/)/i.test(doctor.photo)) {
+  if (!doctor) return DEFAULT_DOCTOR_PORTRAIT;
+  if (doctor.photo && /^(https?:\/\/|data:image\/|\/images\/doctors\/)/i.test(doctor.photo)) {
     return doctor.photo;
   }
-  return '/favicon.svg';
+  if (doctor.image_key) {
+    const key = doctor.image_key.trim();
+    if (key) {
+      const normalized = /\.(jpg|jpeg|png|webp)$/i.test(key) ? key : `${key}.jpg`;
+      return `/images/doctors/${normalized}`;
+    }
+  }
+  return DEFAULT_DOCTOR_PORTRAIT;
 }

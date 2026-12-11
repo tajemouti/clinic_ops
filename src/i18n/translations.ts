@@ -8,6 +8,7 @@ export interface Translations {
     clinics: string;
     reviews: string;
     login: string;
+    signup: string;
     logout: string;
     demoAdmin: string;
     allClinics: string;
@@ -154,6 +155,8 @@ export interface Translations {
     demoButton: string;
     demoHint: string;
     orDivider: string;
+    noAccountPrompt: string;
+    hasAccountPrompt: string;
   };
   wakeUp: {
     title: string;
@@ -177,6 +180,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       clinics: 'Clinics',
       reviews: 'Reviews',
       login: 'Sign In',
+      signup: 'Sign Up',
       logout: 'Sign Out',
       demoAdmin: 'Demo Admin',
       allClinics: 'All Network Clinics',
@@ -323,6 +327,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       demoButton: 'Enter as Demo Clinic Manager',
       demoHint: '1-click JWT authentication as clinic_admin with full network access.',
       orDivider: 'or explore instantly',
+      noAccountPrompt: 'Don\'t have an account? Create Manager Account',
+      hasAccountPrompt: 'Already have a manager account? Sign In',
     },
     wakeUp: {
       title: 'Waking up the shared Rails API server...',
@@ -344,6 +350,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       clinics: 'Cliniques',
       reviews: 'Avis',
       login: 'Connexion',
+      signup: 'S\'inscrire',
       logout: 'Sortir',
       demoAdmin: 'Démo Admin',
       allClinics: 'Toutes les Cliniques',
@@ -490,6 +497,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       demoButton: 'Entrer en Responsable Démo',
       demoHint: 'Authentification JWT instantanée en tant que clinic_admin.',
       orDivider: 'ou explorer instantanément',
+      noAccountPrompt: 'Pas encore de compte ? Créer un compte responsable',
+      hasAccountPrompt: 'Déjà un compte ? Se connecter',
     },
     wakeUp: {
       title: 'Démarrage du serveur API Rails partagé...',
@@ -511,6 +520,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       clinics: 'العيادات',
       reviews: 'التقييمات',
       login: 'دخول',
+      signup: 'إنشاء حساب',
       logout: 'خروج',
       demoAdmin: 'دخول إداري',
       allClinics: 'جميع عيادات الشبكة',
@@ -657,6 +667,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       demoButton: 'الدخول كمدير عيادة تجريبي',
       demoHint: 'دخول فوري بصلاحيات clinic_admin لإدارة جميع العيادات.',
       orDivider: 'أو استكشف المنصة فوراً',
+      noAccountPrompt: 'ليس لديك حساب؟ أنشئ حساب مدير عيادة',
+      hasAccountPrompt: 'لديك حساب بالفعل؟ تسجيل الدخول',
     },
     wakeUp: {
       title: 'جارٍ تشغيل خادم API المشترك...',

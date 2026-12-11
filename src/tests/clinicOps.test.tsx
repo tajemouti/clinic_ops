@@ -6,7 +6,12 @@ import { KpiCard, StatusBadge } from '@/components/UiPrimitives';
 import { Footer } from '@/components/Footer';
 import { apiRequest } from '@/lib/api';
 import { TRANSLATIONS } from '@/i18n/translations';
-import { localizeClinicName, localizeUserName } from '@/types/clinicOps';
+import {
+  DEFAULT_DOCTOR_PORTRAIT,
+  localizeClinicName,
+  localizeUserName,
+  resolveDoctorPhoto,
+} from '@/types/clinicOps';
 
 describe('ClinicOps Core Platform', () => {
   it('provides complete EN, FR, and AR translations', () => {
@@ -77,5 +82,31 @@ describe('ClinicOps Core Platform', () => {
     expect(screen.getByText('Confirmed')).toBeInTheDocument();
     expect(screen.getByLabelText('GitHub')).toBeInTheDocument();
     expect(screen.getByText(/API Docs \(Swagger\)/i)).toBeInTheDocument();
+  });
+
+  it('resolves doctor portraits from photo URL, local path, image_key, or default fallback', () => {
+    const base = {
+      id: 1,
+      name: 'Dr. Test',
+      specialization: 'Cardiology',
+      city: 'Casablanca',
+      fee: 90,
+      removed: false,
+      experience_years: 10,
+      languages: [],
+      available_days: [],
+      consultation_duration: 30,
+      rating: 4.9,
+      reviews_count: 2,
+    };
+
+    expect(resolveDoctorPhoto({ ...base, photo: '/images/doctors/doctor-cardiology.jpg' }))
+      .toBe('/images/doctors/doctor-cardiology.jpg');
+    expect(resolveDoctorPhoto({ ...base, photo: 'https://cdn.example.com/doc.jpg' }))
+      .toBe('https://cdn.example.com/doc.jpg');
+    expect(resolveDoctorPhoto({ ...base, photo: null, image_key: 'doctor-ent' }))
+      .toBe('/images/doctors/doctor-ent.jpg');
+    expect(resolveDoctorPhoto({ ...base, photo: null, image_key: null }))
+      .toBe(DEFAULT_DOCTOR_PORTRAIT);
   });
 });

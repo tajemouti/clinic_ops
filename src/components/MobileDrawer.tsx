@@ -164,7 +164,7 @@ export function MobileDrawer({
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-2 pt-1">
+            <div className="space-y-2 pt-1">
               <button
                 type="button"
                 disabled={loading}
@@ -172,17 +172,26 @@ export function MobileDrawer({
                   const ok = await demoAdminLogin();
                   if (ok) onClose();
                 }}
-                className="py-2.5 rounded-xl bg-ops hover:bg-ops-bright disabled:opacity-60 text-white text-sm font-bold transition-colors"
+                className="w-full py-2.5 rounded-xl bg-ops hover:bg-ops-bright disabled:opacity-60 text-white text-sm font-bold transition-colors"
               >
                 {loading ? t.auth.connecting : t.nav.demoAdmin}
               </button>
-              <Link
-                href="/login"
-                onClick={onClose}
-                className="py-2.5 text-center rounded-xl border border-hairline dark:border-obsidian-border bg-white dark:bg-obsidian-surface text-sm font-bold"
-              >
-                {t.nav.login}
-              </Link>
+              <div className="grid grid-cols-2 gap-2">
+                <Link
+                  href="/login"
+                  onClick={onClose}
+                  className="py-2 text-center rounded-xl border border-hairline dark:border-obsidian-border bg-white dark:bg-obsidian-surface text-xs font-bold"
+                >
+                  {t.nav.login}
+                </Link>
+                <Link
+                  href="/login?mode=signup"
+                  onClick={onClose}
+                  className="py-2 text-center rounded-xl bg-ops-tint dark:bg-ops/20 text-ops dark:text-ops-luminous text-xs font-bold"
+                >
+                  {t.nav.signup}
+                </Link>
+              </div>
             </div>
           )}
         </div>
