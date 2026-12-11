@@ -11,16 +11,19 @@ import {
   resolveDoctorPhoto,
 } from '@/types/clinicOps';
 import { ToastBanner } from '@/components/UiPrimitives';
+import { DoctorFormModal } from '@/components/DoctorFormModal';
 
 export default function DoctorsPage() {
   const {
-    user, selectedClinicSlug, demoAdminLogin,
+    user, clinics, selectedClinicSlug, demoAdminLogin,
   } = useAuth();
   const { t, locale } = useI18n();
 
   const [doctors, setDoctors] = useState<Doctor[]>([]);
   const [loading, setLoading] = useState(false);
   const [tab, setTab] = useState<'active' | 'archived'>('active');
+  const [modalOpen, setModalOpen] = useState(false);
+  const [editingDoctor, setEditingDoctor] = useState<Doctor | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
   const loadDoctors = useCallback(async () => {
@@ -77,6 +80,16 @@ export default function DoctorsPage() {
           <h1 className="text-2xl sm:text-3xl font-extrabold text-ink dark:text-white">{t.doctors.title}</h1>
           <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">{t.doctors.subtitle}</p>
         </div>
+        <button
+          type="button"
+          onClick={() => {
+            setEditingDoctor(null);
+            setModalOpen(true);
+          }}
+          className="px-4 py-2.5 rounded-xl bg-ops hover:bg-ops-bright text-white text-sm font-bold shadow-sm transition-colors"
+        >
+          + {t.doctors.addDoctor}
+        </button>
       </div>
 
       <div className="flex items-center gap-2 border-b border-hairline dark:border-obsidian-border pb-3">
@@ -150,6 +163,16 @@ export default function DoctorsPage() {
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
+                    onClick={() => {
+                      setEditingDoctor(doc);
+                      setModalOpen(true);
+                    }}
+                    className="px-3 py-1.5 rounded-xl font-bold border border-hairline dark:border-obsidian-border hover:border-ops transition-colors"
+                  >
+                    {t.doctors.editDoctor}
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => handleArchiveToggle(doc)}
                     className={`px-3 py-1.5 rounded-xl font-bold border transition-colors ${
                       doc.removed
@@ -165,6 +188,18 @@ export default function DoctorsPage() {
           ))}
         </div>
       )}
+
+      <DoctorFormModal
+        open={modalOpen}
+        doctor={editingDoctor}
+        clinics={clinics}
+        defaultClinicSlug={selectedClinicSlug}
+        onClose={() => setModalOpen(false)}
+        onSaved={(saved, isEdit) => {
+          setDoctors((prev) => (isEdit ? prev.map((d) => (d.id === saved.id ? saved : d)) : [saved, ...prev]));
+          setToast(t.doctors.save);
+        }}
+      />
 
       <ToastBanner message={toast} onClose={() => setToast(null)} />
     </div>
