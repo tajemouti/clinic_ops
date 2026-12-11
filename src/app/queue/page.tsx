@@ -1,16 +1,18 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
-import { clinicOpsApi } from '@/lib/api';
+import { API_BASE_URL, clinicOpsApi, getStoredToken } from '@/lib/api';
 import { useAuth } from '@/context/AuthContext';
 import { useI18n } from '@/context/I18nContext';
 import {
   Reservation,
+  ReservationStatus,
   localizeClinicName,
   localizeDoctorField,
   localizeUserName,
 } from '@/types/clinicOps';
 import { StatusBadge, ToastBanner } from '@/components/UiPrimitives';
+import { RescheduleModal } from '@/components/RescheduleModal';
 
 export default function QueuePage() {
   const {
@@ -24,7 +26,20 @@ export default function QueuePage() {
   const [statusFilter, setStatusFilter] = useState('');
   const [visitTypeFilter, setVisitTypeFilter] = useState('');
   const [dateFilter, setDateFilter] = useState('');
+  const [rescheduleTarget, setRescheduleTarget] = useState<Reservation | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+
+  const handleStatusChange = async (id: number, status: ReservationStatus) => {
+    try {
+      const updated = await clinicOpsApi.updateReservation(id, { status });
+      setItems((prev) => prev.map((item) => (item.id === updated.id ? updated : item)));
+      setToast(`${t.queue.status}: ${status}`);
+    } catch (err) {
+      setToast(err instanceof Error ? err.message : 'Status update failed');
+    }
+  };
+
+  const token = getStoredToken();
 
   const loadQueue = useCallback(async () => {
     if (!user || user.role !== 'admin') return;
@@ -132,6 +147,7 @@ export default function QueuePage() {
                 <th className="py-3 px-4 text-start">{t.queue.schedule}</th>
                 <th className="py-3 px-4 text-start">{t.queue.visitType}</th>
                 <th className="py-3 px-4 text-start">{t.queue.status}</th>
+                <th className="py-3 px-4 text-start">{t.queue.actions}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-hairline dark:divide-obsidian-border">
@@ -158,12 +174,65 @@ export default function QueuePage() {
                   <td className="py-3.5 px-4">
                     <StatusBadge status={res.status} />
                   </td>
+                  <td className="py-3.5 px-4">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {res.status !== 'confirmed' && (
+                        <button
+                          type="button"
+                          onClick={() => handleStatusChange(res.id, 'confirmed')}
+                          className="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-900/30 dark:text-emerald-300"
+                        >
+                          {t.queue.confirm}
+                        </button>
+                      )}
+                      {res.status === 'confirmed' && (
+                        <button
+                          type="button"
+                          onClick={() => handleStatusChange(res.id, 'completed')}
+                          className="px-2.5 py-1 rounded-lg text-xs font-bold bg-ops-tint text-ops hover:bg-ops/20 dark:bg-ops/20 dark:text-ops-luminous"
+                        >
+                          {t.queue.complete}
+                        </button>
+                      )}
+                      {res.status !== 'cancelled' && (
+                        <button
+                          type="button"
+                          onClick={() => handleStatusChange(res.id, 'cancelled')}
+                          className="px-2.5 py-1 rounded-lg text-xs font-bold bg-red-50 text-red-700 hover:bg-red-100 dark:bg-red-900/30 dark:text-red-300"
+                        >
+                          {t.queue.cancel}
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setRescheduleTarget(res)}
+                        className="px-2.5 py-1 rounded-lg text-xs font-bold border border-hairline dark:border-obsidian-border hover:border-ops"
+                      >
+                        {t.queue.reschedule}
+                      </button>
+                      <a
+                        href={`${API_BASE_URL}/api/v1/reservations/${res.id}/calendar.ics?token=${encodeURIComponent(token || '')}`}
+                        className="px-2 py-1 rounded-lg text-xs font-mono font-bold border border-ops/30 text-ops dark:text-ops-luminous hover:bg-ops-tint dark:hover:bg-ops/20"
+                      >
+                        {t.queue.calendar}
+                      </a>
+                    </div>
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         )}
       </section>
+
+      <RescheduleModal
+        reservation={rescheduleTarget}
+        onClose={() => setRescheduleTarget(null)}
+        onSaved={(updated) => {
+          setItems((prev) => prev.map((item) => (item.id === updated.id ? updated : item)));
+          setToast(t.queue.save);
+        }}
+      />
 
       <ToastBanner message={toast} onClose={() => setToast(null)} />
     </div>
