@@ -3,6 +3,12 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --font-jakarta: 'Plus Jakarta Sans';
+    --font-cairo: 'Cairo';
+    --font-mono: 'JetBrains Mono';
+  }
+
   html {
     scroll-behavior: smooth;
   }
